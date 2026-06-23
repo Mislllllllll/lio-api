@@ -1,20 +1,5 @@
 /*
-Copyright (C) 2023-2026 QuantumNous
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
-
-For commercial licensing, please contact support@quantumnous.com
+Copyright (C) 2026 LIO API
 */
 import i18n from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
@@ -35,23 +20,47 @@ export const resources = {
   vi,
 } as const
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources,
-    fallbackLng: 'en',
-    supportedLngs: ['en', 'zh', 'fr', 'ru', 'ja', 'vi'],
-    load: 'languageOnly', // Convert zh-CN -> zh
-    nsSeparator: false, // Allow literal colons in keys (e.g., URLs, labels)
-    debug: import.meta.env.DEV,
-    interpolation: {
-      escapeValue: false, // not needed for react as it escapes by default
-    },
-    detection: {
-      order: ['localStorage', 'navigator'],
-      caches: ['localStorage'],
-    },
-  })
+const LANG_KEY = 'i18nextLng'
+
+// IP-based language detection on first visit
+async function detectLanguage(): Promise<void> {
+  if (typeof window === 'undefined') return
+  if (localStorage.getItem(LANG_KEY)) return // Already has a preference
+
+  try {
+    const res = await fetch('/api/i18n/detect')
+    if (!res.ok) return
+    const data = await res.json()
+    if (data?.data && data?.success) {
+      localStorage.setItem(LANG_KEY, data.data)
+    }
+  } catch {
+    // API unavailable — fall back to default (en)
+  }
+}
+
+// Run detection before initializing i18n
+const initPromise = detectLanguage().then(() => {
+  return i18n
+    .use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+      resources,
+      fallbackLng: 'en',
+      supportedLngs: ['en', 'zh', 'fr', 'ru', 'ja', 'vi'],
+      load: 'languageOnly',
+      nsSeparator: false,
+      interpolation: {
+        escapeValue: false,
+      },
+      detection: {
+        order: ['localStorage'],
+        caches: ['localStorage'],
+      },
+    })
+})
+
+// Export a ready promise so the app can wait for i18n init
+export const i18nReady = initPromise
 
 export default i18n

@@ -1046,3 +1046,276 @@ html.dark .with-pastel-balls::before {
 }
 
 .ec-dbcd0a3c01b55203 { forced-color-adjust: auto; }
+
+/* ==================== 🚀 GEEK STYLE — Design Tokens ==================== */
+:root {
+  --font-geek: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+  --geek-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+  --geek-glow-strong: 0 0 40px rgba(99, 102, 241, 0.5);
+  --geek-border: 1px solid rgba(99, 102, 241, 0.25);
+  --geek-card-bg: rgba(15, 15, 30, 0.6);
+  --geek-accent: #6366f1;
+  --geek-accent-2: #06b6d4;
+  --geek-accent-3: #a78bfa;
+  --geek-green: #22c55e;
+  --geek-surface: rgba(10, 10, 25, 0.85);
+}
+
+/* Dark theme geek overrides */
+.dark body,
+html.dark {
+  font-family: var(--font-geek);
+  color: #e2e8f0;
+}
+
+/* Fix Semi UI dark bg */
+html.dark {
+  --semi-color-bg-0: #080818 !important;
+  --semi-color-bg-1: #0c0c24 !important;
+  --semi-color-bg-2: #10102e !important;
+  --semi-color-bg-3: #141438 !important;
+  --semi-color-bg-4: #181842 !important;
+  --semi-color-nav-bg: rgba(8, 8, 24, 0.95) !important;
+  --semi-color-fill-0: rgba(99, 102, 241, 0.06) !important;
+  --semi-color-fill-1: rgba(99, 102, 241, 0.09) !important;
+  --semi-color-fill-2: rgba(99, 102, 241, 0.13) !important;
+  --semi-color-border: rgba(99, 102, 241, 0.15) !important;
+  --semi-color-primary: #818cf8 !important;
+  --semi-color-primary-hover: #6366f1 !important;
+  --semi-color-primary-active: #4f46e5 !important;
+}
+
+/* ==================== 🎯 Animated Background Grid ==================== */
+html.dark .app-layout::before,
+html.dark .classic-home-hero::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+html.dark .app-layout::after,
+html.dark .classic-home-hero::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+}
+
+/* Ensure main content is above backgrounds */
+.classic-page-fill,
+.app-layout > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== 💎 Glass Card ==================== */
+.geek-glass {
+  background: var(--geek-card-bg) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: var(--geek-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--geek-glow) !important;
+}
+
+/* ==================== 🖥️ Terminal Header ==================== */
+html.dark .semi-navigation,
+html.dark .ant-layout-header,
+.geek-header {
+  background: rgba(8, 8, 24, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ==================== 📝 Geek Typography ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-geek);
+  letter-spacing: -0.02em;
+}
+
+code, pre, .semi-code, .mono {
+  font-family: var(--font-mono) !important;
+}
+
+/* ==================== ⚡ Animated Border Glow ==================== */
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(99, 102, 241, 0.25); }
+  50% { border-color: rgba(6, 182, 212, 0.5); }
+}
+
+.geek-border-glow {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* ==================== 🔥 Gradient Text ==================== */
+.geek-gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #06b6d4 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==================== ✨ Scan Line Effect ==================== */
+html.dark .scan-lines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(99, 102, 241, 0.015) 2px,
+    rgba(99, 102, 241, 0.015) 4px
+  );
+}
+
+/* ==================== 🎨 Futuristic Button ==================== */
+.geek-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.75rem !important;
+}
+
+.geek-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.2));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.geek-btn:hover::before {
+  opacity: 1;
+}
+
+/* ==================== 🎭 Navigation Item Geek Style ==================== */
+html.dark .semi-navigation-item {
+  transition: all 0.2s ease;
+  border: 1px solid transparent !important;
+  margin: 2px 8px !important;
+  border-radius: 8px !important;
+}
+
+html.dark .semi-navigation-item:hover {
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.15) !important;
+}
+
+html.dark .semi-navigation-item.semi-navigation-item-selected {
+  border-color: rgba(99, 102, 241, 0.5) !important;
+  background: rgba(99, 102, 241, 0.12) !important;
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* ==================== 🌐 Home Hero Section ==================== */
+.classic-home-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+html.dark .classic-home-hero {
+  background: linear-gradient(180deg, #080818 0%, #0c0c24 50%, #080818 100%);
+}
+
+/* ==================== 📊 Table Geek Style ==================== */
+html.dark .semi-table-wrapper {
+  border: 1px solid rgba(99, 102, 241, 0.12) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: rgba(15, 15, 30, 0.4) !important;
+}
+
+html.dark .semi-table-thead th {
+  background: rgba(99, 102, 241, 0.06) !important;
+  font-family: var(--font-geek);
+  text-transform: uppercase;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.08em;
+  padding: 12px 16px !important;
+}
+
+html.dark .semi-table-tbody tr:hover td {
+  background: rgba(99, 102, 241, 0.04) !important;
+}
+
+/* ==================== 🏠 Page Layout Sider Glow ==================== */
+html.dark .semi-sider {
+  border-right: 1px solid rgba(99, 102, 241, 0.1) !important;
+  background: rgba(8, 8, 24, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* ==================== 🎯 Stats Card Geek Style ==================== */
+html.dark .semi-card {
+  background: var(--geek-card-bg) !important;
+  backdrop-filter: blur(8px) !important;
+  border: var(--geek-border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--geek-glow) !important;
+  transition: all 0.3s ease;
+}
+
+html.dark .semi-card:hover {
+  box-shadow: var(--geek-glow-strong) !important;
+  border-color: rgba(99, 102, 241, 0.4) !important;
+}
+
+/* ==================== 📋 Input/Form Geek Style ==================== */
+html.dark .semi-input-wrapper,
+html.dark .semi-select {
+  background: rgba(15, 15, 30, 0.6) !important;
+  border: 1px solid rgba(99, 102, 241, 0.15) !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease;
+}
+
+html.dark .semi-input-wrapper-focused {
+  border-color: rgba(99, 102, 241, 0.5) !important;
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ==================== 🎨 Tag/Badge Geek Style ==================== */
+html.dark .semi-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(99, 102, 241, 0.2) !important;
+}
+
+/* ==================== 📢 Modal Geek Style ==================== */
+html.dark .semi-modal-content {
+  background: rgba(10, 10, 28, 0.98) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(99, 102, 241, 0.2) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 0 60px rgba(99, 102, 241, 0.15) !important;
+}
+
+html.dark .semi-modal-header {
+  border-bottom: 1px solid rgba(99, 102, 241, 0.1) !important;
+}
+
+/* ==================== 🎭 Footer Geek Style ==================== */
+html.dark footer {
+  border-top: 1px solid rgba(99, 102, 241, 0.1) !important;
+  background: rgba(8, 8, 24, 0.8) !important;
+}

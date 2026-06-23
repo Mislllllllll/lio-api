@@ -2,16 +2,66 @@
   <defs>
     <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="35%" stop-color="#4f46e5"/>
+      <stop offset="65%" stop-color="#6366f1"/>
       <stop offset="100%" stop-color="#8b5cf6"/>
     </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <circle cx="256" cy="256" r="240" fill="url(#g1)" opacity="0.95"/>
-  <path d="M160 196 L180 196 L180 256 L160 256 Z" fill="white" opacity="0.9"/>
-  <path d="M196 160 L256 180 L196 200 Z" fill="white" opacity="0.9"/>
-  <path d="M352 256 L332 256 L332 196 L352 196 Z" fill="white" opacity="0.9"/>
-  <path d="M316 352 L256 332 L316 312 Z" fill="white" opacity="0.9"/>
-  <path d="M256 180 L256 332" stroke="white" stroke-width="8" stroke-dasharray="8 8" opacity="0.5"/>
-  <rect x="248" y="240" width="16" height="32" rx="4" fill="white"/>
-  <text x="256" y="420" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700" font-size="64" letter-spacing="8">LIO</text>
+  
+  <!-- Outer glow circle -->
+  <circle cx="256" cy="256" r="248" fill="url(#g1)" opacity="0.15"/>
+  
+  <!-- Main circle -->
+  <circle cx="256" cy="256" r="232" fill="url(#g1)" opacity="0.95"/>
+  
+  <!-- Inner highlight -->
+  <circle cx="256" cy="256" r="220" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  
+  <!-- Center hub -->
+  <rect x="244" y="230" width="24" height="36" rx="5" fill="white" opacity="0.95"/>
+  <rect x="244" y="262" width="24" height="8" rx="4" fill="white" opacity="0.5"/>
+  
+  <!-- Left wing -->
+  <path d="M156 180 L184 180 L184 256 L156 270 Z" fill="url(#g2)" opacity="0.9"/>
+  <path d="M156 282 L184 270 L184 280 L156 292 Z" fill="url(#g2)" opacity="0.45"/>
+  
+  <!-- Right wing -->
+  <path d="M356 180 L328 180 L328 256 L356 270 Z" fill="url(#g2)" opacity="0.9"/>
+  <path d="M356 282 L328 270 L328 280 L356 292 Z" fill="url(#g2)" opacity="0.45"/>
+  
+  <!-- Top connector -->
+  <path d="M184 180 L256 156 L328 180" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Bottom connector -->
+  <path d="M184 310 L256 334 L328 310" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Center vertical -->
+  <line x1="256" y1="156" x2="256" y2="334" stroke="rgba(255,255,255,0.2)" stroke-width="4" stroke-dasharray="6 8"/>
+  
+  <!-- Orbital ring -->
+  <circle cx="256" cy="256" r="140" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="4 12"/>
+  
+  <!-- Small accent dots -->
+  <circle cx="256" cy="116" r="4" fill="#60a5fa" opacity="0.6" filter="url(#glow)"/>
+  <circle cx="256" cy="396" r="4" fill="#a78bfa" opacity="0.6" filter="url(#glow)"/>
+  <circle cx="116" cy="256" r="3" fill="#818cf8" opacity="0.4"/>
+  <circle cx="396" cy="256" r="3" fill="#818cf8" opacity="0.4"/>
+  
+  <!-- LIO text -->
+  <text x="256" y="440" text-anchor="middle" fill="white" font-family="'SF Pro Display','Inter','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="72" letter-spacing="10" opacity="0.95">LIO</text>
+  
+  <!-- Subtle underline accent -->
+  <rect x="210" y="452" width="92" height="2" rx="1" fill="rgba(255,255,255,0.3)"/>
 </svg>

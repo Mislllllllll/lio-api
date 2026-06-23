@@ -3,6 +3,7 @@ package controller
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 
@@ -37,6 +38,54 @@ func TestStatus(c *gin.Context) {
 		"http_stats": httpStats,
 	})
 	return
+}
+
+func DetectLanguage(c *gin.Context) {
+	ip := c.ClientIP()
+	// Use localhost/private IP fallback for development
+	if ip == "127.0.0.1" || ip == "::1" || ip == "localhost" {
+		c.JSON(200, gin.H{"data": "en", "success": true})
+		return
+	}
+
+	lang := getLanguageFromIP(ip)
+	c.JSON(200, gin.H{"data": lang, "success": true})
+}
+
+func getLanguageFromIP(ip string) string {
+	// Country to language mapping
+	countryLang := map[string]string{
+		"US": "en", "GB": "en", "AU": "en", "CA": "en", "IE": "en", "NZ": "en",
+		"JP": "ja",
+		"FR": "fr",
+		"RU": "ru", "BY": "ru", "KZ": "ru",
+		"VN": "vi",
+		"CN": "zh", "TW": "zh", "HK": "zh", "SG": "zh",
+		"DE": "en", "IT": "en", "ES": "en", "NL": "en", "SE": "en", "DK": "en",
+		"FI": "en", "NO": "en", "PL": "en", "PT": "en", "AT": "en", "CH": "en",
+		"BE": "en", "BR": "en", "MX": "en", "AR": "en", "IN": "en",
+		"KR": "en", "TH": "en", "ID": "en", "MY": "en", "PH": "en",
+	}
+
+	// Try ip-api.com (free, no key required)
+	resp, err := http.Get(fmt.Sprintf("http://ip-api.com/json/%s?fields=countryCode", ip))
+	if err != nil {
+		return "en"
+	}
+	defer resp.Body.Close()
+
+	body, _ := io.ReadAll(resp.Body)
+	var result struct {
+		CountryCode string `json:"countryCode"`
+	}
+	if err := json.Unmarshal(body, &result); err != nil {
+		return "en"
+	}
+
+	if lang, ok := countryLang[result.CountryCode]; ok {
+		return lang
+	}
+	return "en"
 }
 
 func GetStatus(c *gin.Context) {
