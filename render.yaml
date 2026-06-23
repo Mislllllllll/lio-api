@@ -1,0 +1,45 @@
+# LIO API — Render Deployment Configuration
+#
+# Deploy with: One-click on Render dashboard
+#
+# Prerequisites:
+#   1. Push this repo to GitHub
+#   2. Go to dashboard.render.com → New + → Blueprint
+#   3. Connect your GitHub repo
+#   4. Render will auto-detect this render.yaml file
+#   5. Click "Apply" to deploy
+#
+# First-time setup (after deploy):
+#   1. Visit https://your-app-name.onrender.com
+#   2. Log in with default admin credentials
+#   3. Go to Channels → Add Channel and add your provider API keys
+#   4. Create a token and start making requests
+
+services:
+  - type: web
+    name: new-api
+    env: docker
+    repo: https://github.com/QuantumNous/new-api
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/status
+    envVars:
+      - key: TZ
+        value: America/New_York
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ERROR_LOG_ENABLED
+        value: "true"
+      - key: BATCH_UPDATE_ENABLED
+        value: "true"
+      - key: GIN_MODE
+        value: release
+      - key: PORT
+        value: "3000"
+    disk:
+      name: newapi-data
+      mountPath: /data
+      sizeGB: 1
+    plan: starter
+    region: oregon  # US West Coast

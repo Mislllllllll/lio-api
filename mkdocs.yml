@@ -1,0 +1,88 @@
+# LIO API Documentation — MkDocs Configuration
+
+docs_dir: docs/en
+
+site_name: LIO API Documentation
+site_description: A unified gateway to the best Chinese and global AI models — all behind a single OpenAI-compatible API
+
+theme:
+  name: material
+  language: en
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+    - content.code.annotate
+  icon:
+    logo: material/cloud-braces
+
+extra:
+  generator: false
+
+copyright: >
+  &copy; 2025 LIO APIcopy; 2026 LIO API
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - SaaS Business Model: business-model.md
+  - Chinese LLM Ecosystem: chinese-llm-ecosystem.md
+  - Provider Guides:
+      - DeepSeek: providers/deepseek.md
+      - Alibaba Qwen: providers/alibaba-qwen.md
+      - Zhipu GLM: providers/zhipu-glm.md
+      - Moonshot Kimi: providers/moonshot-kimi.md
+      - Baidu ERNIE: providers/baidu-ernie.md
+      - ByteDance Doubao: providers/byte-dance-doubao.md
+      - Tencent Hunyuan: providers/tencent-hunyuan.md
+      - 01.AI Yi: providers/lingyiwanwu-yi.md
+      - MiniMax: providers/minimax.md
+      - iFlyTek Spark: providers/xunfei-spark.md
+      - 360 Zhinao: providers/360-zhinao.md
+      - SiliconFlow: providers/siliconflow.md
+      - Coze: providers/coze.md
+      - MokaAI: providers/mokaai.md
+  - Configuration:
+      - Channel Setup: configuration/channel-setup.md
+  - API Reference:
+      - OpenAI-Compatible API: api-reference/openai-compatible.md

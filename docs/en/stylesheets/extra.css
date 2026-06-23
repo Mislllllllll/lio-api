@@ -1,0 +1,46 @@
+/* LIO API Documentation — Custom Styles */
+
+/* Make the logo area more prominent */
+.md-header__button.md-logo {
+    padding: 0.4rem;
+}
+
+/* Improve table readability */
+.md-typeset table:not(.md-typeset__table) {
+    font-size: 0.85rem;
+}
+
+/* Add subtle hover effect to cards */
+.md-typeset .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-typeset .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Code block improvements */
+.md-typeset pre > code {
+    border-radius: 4px;
+}
+
+/* Make admonitions look better */
+.md-typeset .admonition,
+.md-typeset details {
+    border-radius: 4px;
+}
+
+/* Better spacing for navigation */
+.md-nav__link {
+    line-height: 1.4;
+}
+
+/* Responsive tables on mobile */
+@media screen and (max-width: 76.1875em) {
+    .md-typeset table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
